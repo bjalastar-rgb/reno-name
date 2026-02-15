@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Заказы магазина Строй Мастер</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f9f9f9;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background: #007bff;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+        .container {
+            width: 80%;
+            margin: 20px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        input[type="text"] {
+            width: 70%;
+            padding: 10px;
+            margin-right: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            padding: 10px 15px;
+            background: #28a745;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #218838;
+        }
+        .order {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .completed {
+            text-decoration: line-through;
+            color: #aaa;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Система управления заказами Магазина Строй Мастер</h1>
+</header>
+
+<div class="container">
+    <h2>Добавить новый заказ</h2>
+    <input type="text" id="orderInput" placeholder="Введите название заказа">
+    <button onclick="addOrder()">Добавить</button>
+
+    <h2>Список заказов</h2>
+    <div id="ordersList"></div>
+</div>
+
+<script>
+    const orders = [];
+
+    function addOrder() {
+        const orderInput = document.getElementById('orderInput');
+        const orderName = orderInput.value.trim();
+
+        if (orderName) {
+            orders.push({ name: orderName, completed: false });
+            orderInput.value = '';
+            renderOrders();
+        }
+    }
+
+    function toggleOrder(index) {
+        orders[index].completed = !orders[index].completed;
+        renderOrders();
+    }
+
+    function renderOrders() {
+        const ordersList = document.getElementById('ordersList');
+        ordersList.innerHTML = '';
+        
+        orders.forEach((order, index) => {
+            const orderDiv = document.createElement('div');
+            orderDiv.className = 'order';
+            orderDiv.innerHTML = `
+                <span class="${order.completed ? 'completed' : ''}">${order.name}</span>
+                <input type="checkbox" ${order.completed ? 'checked' : ''} onclick="toggleOrder(${index})">
+            `;
+            ordersList.appendChild(orderDiv);
+        });
+    }
+</script>
+
+</body>
+</html>
